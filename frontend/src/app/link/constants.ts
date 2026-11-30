@@ -11,8 +11,7 @@ export const HERO_IMAGE = {
     width: 583,
 }
 
-export type WorkLink = {
-    external: boolean
+export type ShopLink = {
     href: string
     name: string
 }
@@ -23,11 +22,10 @@ export type SocialLink = {
     name: string
 }
 
-export const WORK_LINKS: readonly WorkLink[] = [
-    { external: true, href: 'https://www.creema.jp/c/tku_accessory/item/onsale', name: 'Creema' },
-    { external: true, href: 'https://minne.com/@tku001', name: 'minne' },
-    { external: true, href: MERCARI_SHOP_URL, name: 'メルカリShops' },
-    { external: false, href: '/product', name: 'とこりり公式サイト' },
+export const SHOP_LINKS: readonly ShopLink[] = [
+    { href: 'https://www.creema.jp/c/tku_accessory/item/onsale', name: 'Creema' },
+    { href: 'https://minne.com/@tku001', name: 'minne' },
+    { href: MERCARI_SHOP_URL, name: 'メルカリShops' },
 ]
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [{ href: 'https://www.instagram.com/tocoriri/', icon: Instagram, name: 'Instagram' }]

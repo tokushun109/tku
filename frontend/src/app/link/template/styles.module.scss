@@ -73,6 +73,21 @@ $stone-veil: linear-gradient(#fcfaf659, #fcfaf659);
     letter-spacing: 0.09em;
 }
 
+.shopping .section-title,
+.inquiry .section-title {
+    margin-bottom: 4px;
+    color: #5d5148;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+}
+
+.shop-guidance {
+    margin-bottom: 12px;
+    color: $muted-text;
+    font: 400 12px / 1.65 $sans-font;
+    text-wrap: pretty;
+}
+
 .work-links {
     display: grid;
     gap: 7px;
@@ -106,6 +121,24 @@ $stone-veil: linear-gradient(#fcfaf659, #fcfaf659);
     &:active {
         background-color: #f4ebe3;
     }
+}
+
+.inquiry {
+    margin-top: 19px;
+    padding-top: 13px;
+    border-top: 1px solid #cfbfb4;
+
+    .section-title {
+        margin-bottom: 0;
+    }
+}
+
+.inquiry-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $link-text;
+    font: 500 13px / 1.5 $sans-font;
 }
 
 .social {
@@ -143,6 +176,7 @@ $stone-veil: linear-gradient(#fcfaf659, #fcfaf659);
     font-size: 16px;
 }
 
+.inquiry-link span,
 .social-label {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -150,6 +184,7 @@ $stone-veil: linear-gradient(#fcfaf659, #fcfaf659);
 }
 
 .work-link:focus-visible,
+.inquiry-link:focus-visible,
 .social-link:focus-visible {
     outline: 2px solid #354b6a;
     outline-offset: 2px;

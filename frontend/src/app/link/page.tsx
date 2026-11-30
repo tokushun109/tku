@@ -1,13 +1,13 @@
 import { GoogleAnalytics } from '@next/third-parties/google'
 
-import { DESCRIPTION, HERO_IMAGE, SOCIAL_LINKS, WORK_LINKS } from './constants'
+import { DESCRIPTION, HERO_IMAGE, SHOP_LINKS, SOCIAL_LINKS } from './constants'
 import LinkTemplate from './template'
 
 import type { Metadata } from 'next'
 
 export function generateMetadata(): Metadata {
     const title = 'リンク集 | とこりり'
-    const description = `${DESCRIPTION}「とこりり」の作品一覧、ショップ、SNSへのリンク集です。`
+    const description = `${DESCRIPTION}「とこりり」の販売ショップ、お問い合わせフォーム、SNSへのリンク集です。`
     const image = {
         alt: HERO_IMAGE.alt,
         height: HERO_IMAGE.height,
@@ -30,7 +30,7 @@ const LinkPage = () => {
 
     return (
         <>
-            <LinkTemplate socialLinks={SOCIAL_LINKS} workLinks={WORK_LINKS} />
+            <LinkTemplate shopLinks={SHOP_LINKS} socialLinks={SOCIAL_LINKS} />
             {googleTag ? <GoogleAnalytics gaId={googleTag} /> : null}
         </>
     )

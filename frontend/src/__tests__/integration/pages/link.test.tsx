@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { SOCIAL_LINKS, WORK_LINKS } from '@/app/link/constants'
+import { SHOP_LINKS, SOCIAL_LINKS } from '@/app/link/constants'
 import LinkPage, { generateMetadata } from '@/app/link/page'
 import LinkTemplate from '@/app/link/template'
 
@@ -11,7 +11,7 @@ describe('Link Page Integration Test', () => {
         vi.unstubAllEnvs()
     })
 
-    it('作品の写真と、4件の作品リンクとInstagramを表示する', () => {
+    it('3ショップの案内、お問い合わせ、Instagramを分けて表示する', () => {
         render(<LinkPage />)
 
         expect(screen.getByRole('heading', { level: 1, name: 'とこりり' })).toBeInTheDocument()
@@ -20,16 +20,22 @@ describe('Link Page Integration Test', () => {
             '/image/link/bracelets.png',
         )
 
-        const workNavigation = screen.getByRole('navigation', { name: '作品を見る' })
+        const workNavigation = screen.getByRole('navigation', { name: '作品を見る・購入する' })
+        expect(workNavigation).toHaveAccessibleDescription('お持ちのアカウントに合わせて、ショップをお選びください。')
         const workLinks = within(workNavigation).getAllByRole('link')
         expect(workLinks.map((link) => [link.textContent, link.getAttribute('href'), link.getAttribute('target')])).toEqual([
             ['Creema', 'https://www.creema.jp/c/tku_accessory/item/onsale', '_blank'],
             ['minne', 'https://minne.com/@tku001', '_blank'],
             ['メルカリShops', 'https://mercari-shops.com/shops/jzQWRyiKK67Q4FR5q75PMZ', '_blank'],
-            ['とこりり公式サイト', '/product', null],
         ])
 
+        const inquiryNavigation = screen.getByRole('navigation', { name: 'お問い合わせ' })
+        const inquiryLink = within(inquiryNavigation).getByRole('link', { name: 'とこりり公式サイトのフォームへ' })
+        expect(inquiryLink).toHaveAttribute('href', '/contact')
+        expect(inquiryLink).not.toHaveAttribute('target')
+
         const socialNavigation = screen.getByRole('navigation', { name: 'SNS' })
+        expect(screen.getAllByRole('navigation')).toEqual([workNavigation, inquiryNavigation, socialNavigation])
         const instagramLink = within(socialNavigation).getByRole('link', { name: 'Instagram' })
         expect(instagramLink).toHaveAttribute('href', 'https://www.instagram.com/tocoriri/')
         expect(within(instagramLink).getByTestId('InstagramIcon')).toBeInTheDocument()
@@ -37,7 +43,7 @@ describe('Link Page Integration Test', () => {
     })
 
     it('SNSが2件以上ならSNS見出しと各リンクを表示する', () => {
-        render(<LinkTemplate socialLinks={[...SOCIAL_LINKS, { href: 'https://example.com/social', name: '追加のSNS' }]} workLinks={WORK_LINKS} />)
+        render(<LinkTemplate shopLinks={SHOP_LINKS} socialLinks={[...SOCIAL_LINKS, { href: 'https://example.com/social', name: '追加のSNS' }]} />)
 
         const socialNavigation = screen.getByRole('navigation', { name: 'SNS' })
         expect(within(socialNavigation).getByRole('heading', { name: 'SNS' })).toBeInTheDocument()
@@ -50,6 +56,7 @@ describe('Link Page Integration Test', () => {
 
         const metadata = generateMetadata()
         expect(metadata.metadataBase?.origin).toBe(domain)
+        expect(metadata.description).toContain('お問い合わせフォーム')
         expect(metadata.alternates?.canonical).toBe('/link')
         expect(metadata.openGraph).toMatchObject({ images: [{ url: '/image/link/bracelets.png' }] })
     })
