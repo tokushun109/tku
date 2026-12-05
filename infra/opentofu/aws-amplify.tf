@@ -3,7 +3,7 @@ resource "aws_amplify_app" "production" {
 
   name                 = "tku"
   platform             = "WEB_COMPUTE"
-  repository           = "https://github.com/tokushun109/tku"
+  repository           = "https://github.com/tokushun109/tocoriri"
   iam_service_role_arn = "arn:aws:iam::418549683327:role/service-role/AmplifySSRLoggingRole-8ac03953-f06a-45b5-bccb-e7f960c811dd"
 
   custom_rule {

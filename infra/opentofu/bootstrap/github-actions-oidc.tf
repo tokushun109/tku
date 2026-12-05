@@ -17,7 +17,7 @@ data "aws_iam_policy_document" "github_actions_plan_assume_role" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:tokushun109/tku:pull_request"]
+      values   = ["repo:tokushun109@54569800/tocoriri@329768975:pull_request"]
     }
 
     principals {
