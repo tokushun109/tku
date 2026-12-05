@@ -102,6 +102,7 @@
         "overrides": {
             "next>sharp": "0.35.5",
             "storybook>@vitest/mocker": "4.1.12",
+            "@storybook/react-vite@9.1.21>@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1",
             "vite@>=7.0.0 <7.3.7": "7.3.7",
             "postcss@>=8.0.0 <8.5.23": "8.5.31",
             "source-map-js@>=1.0.0 <1.2.2": "1.2.2",
